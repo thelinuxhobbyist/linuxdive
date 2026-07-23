@@ -1,0 +1,26 @@
+{
+  "name": "linuxdive",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @linuxdive/shared && npm run build -w @linuxdive/web && concurrently -n api,web -c cyan,magenta \"npm run dev -w @linuxdive/api\" \"npm run dev -w @linuxdive/web\"",
+    "build": "npm run build -w @linuxdive/shared && npm run build -w @linuxdive/web && npm run build -w @linuxdive/api",
+    "cf-typegen": "npm run cf-typegen -w @linuxdive/api",
+    "db:migrate:local": "npm run db:migrate:local -w @linuxdive/api",
+    "db:migrate:remote": "npm run db:migrate:remote -w @linuxdive/api",
+    "db:seed:local": "npm run db:seed:local -w @linuxdive/api",
+    "db:seed:remote": "npm run db:seed:remote -w @linuxdive/api",
+    "typecheck": "npm run typecheck -w @linuxdive/shared && npm run typecheck -w @linuxdive/api && npm run typecheck -w @linuxdive/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
